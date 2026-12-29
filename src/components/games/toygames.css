@@ -1,0 +1,420 @@
+.toy-game,
+.lore {
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 2vh, 28px);
+  padding: clamp(10px, 2.4vh, 30px) 12px;
+  overflow: auto;
+  background: radial-gradient(ellipse at 50% 40%, #cdfff1, #40daa4);
+}
+.shape-match {
+  background: radial-gradient(ellipse at 50% 45%, #f2dcff, #a585ff);
+}
+.duck-pond {
+  background: radial-gradient(ellipse at 50% 45%, #93f5ff, #04acda);
+}
+.levels,
+.toy-prompt,
+.toy-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+  background: white;
+  border-radius: 30px;
+  box-shadow: 0 4px #15437d2c;
+  padding: 4px;
+  font-weight: 650;
+}
+.levels button {
+  padding: 0 14px;
+  min-height: 42px;
+  border-radius: 26px;
+  font-size: clamp(15px, 2vw, 20px);
+}
+.levels [aria-pressed='true'] {
+  background: #176de8;
+  color: white;
+}
+.toy-prompt {
+  font-size: clamp(20px, min(4.3dvh, 5vw), 40px);
+  padding: 10px 24px;
+  line-height: 1.15;
+}
+.toy-prompt svg {
+  flex-shrink: 0;
+  color: #1686eb;
+}
+.toy-board {
+  position: relative;
+  isolation: isolate;
+}
+.toy-board canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.toy-board[data-ready] .flat-toy {
+  visibility: hidden;
+}
+.toy-grid {
+  flex: 1;
+  min-height: 180px;
+  width: min(100%, 1080px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(8px, 1.5vw, 25px);
+}
+.count-2,
+.animal-pairs .count-4 {
+  grid-template-columns: repeat(2, 1fr);
+  width: min(100%, 78dvh);
+}
+.friends .count-4,
+.duck-pond .count-4,
+.shape-match .count-4,
+.count-8 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.duck-pond .count-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.toy-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  border-radius: clamp(20px, 3vw, 40px);
+  background: linear-gradient(white, #eafaff);
+  border: 5px solid white;
+  box-shadow: 0 6px 0 #15437d30;
+}
+.toy-tile:enabled:hover {
+  background: #fffad9;
+}
+.toy-tile:enabled:active {
+  box-shadow: inset 0 4px 8px #18388740;
+}
+.toy-tile[data-active='true'] {
+  background: #ffed93;
+  border-color: #ffbf10;
+}
+.flat-toy {
+  font: 60cqmin/1 var(--display);
+}
+.paw {
+  width: 52cqmin;
+  height: 52cqmin;
+  stroke: #27bc92;
+  fill: #51dba5;
+}
+.token {
+  position: absolute;
+  top: 4%;
+  right: 5%;
+  z-index: 2;
+  min-width: 36px;
+  width: 24cqmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #00ac64;
+  color: white;
+  font: clamp(20px, 16cqmin, 44px) / 1 var(--display);
+  box-shadow: 0 3px #027153;
+}
+.duck-pond .toy-tile {
+  background: #b6ffff45;
+  border: 3px solid #bcffffab;
+  border-radius: 50%;
+  box-shadow: 0 6px #9ffbff8a;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  max-height: 32vw;
+  align-self: center;
+}
+.duck-pond .toy-tile[data-active='true'] {
+  background: #fff69b99;
+}
+.shape-cue {
+  font: min(24dvh, 36vw) / 1 system-ui;
+  color: #51369a;
+  text-shadow: 0 5px white;
+}
+.toy-feedback {
+  min-height: 40px;
+  padding: 4px 24px;
+  font: clamp(21px, 4vh, 36px) / 1.2 var(--display);
+}
+.toy-feedback:empty {
+  visibility: hidden;
+}
+@media (max-aspect-ratio: 1/1) {
+  .toy-grid {
+    max-height: 58dvh;
+    margin: auto;
+  }
+  .friends .count-4,
+  .duck-pond .count-4,
+  .shape-match .count-4,
+  .count-8,
+  .count-6,
+  .duck-pond .count-5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .count-8 {
+    max-height: none;
+  }
+  .count-2,
+  .count-3 {
+    max-height: 29dvh;
+  }
+  .duck-pond .count-4 {
+    max-height: 44dvh;
+  }
+  .duck-pond .toy-tile {
+    max-height: 44vw;
+  }
+  .duck-pond .count-5 .toy-tile:last-of-type {
+    grid-column: span 2;
+    width: 50%;
+    justify-self: center;
+  }
+  .toy-prompt {
+    padding: 10px 12px;
+  }
+  .levels {
+    gap: 2px;
+  }
+  .levels button {
+    padding: 0 9px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .toy-game {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 8px;
+    padding: 6px 12px;
+  }
+  .toy-prompt {
+    font-size: 18px;
+    padding: 8px;
+  }
+  .levels button {
+    min-height: 32px;
+    font-size: 14px;
+  }
+  .toy-grid {
+    grid-column: 1/-1;
+    width: 100%;
+    height: 95%;
+    min-height: 125px;
+    justify-self: center;
+  }
+  .shape-match .toy-grid {
+    grid-column: 2;
+  }
+  .shape-cue {
+    text-align: center;
+  }
+  .toy-feedback {
+    display: none;
+  }
+  .animal-pairs .count-4 {
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+  }
+  .toy-grid.count-6 {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+.lore {
+  background: radial-gradient(ellipse at 36% 36%, #95edff, #229dff 57%, #4162ec);
+  padding: clamp(10px, 2vh, 20px) 8px;
+  gap: 12px;
+}
+.lore.night {
+  background: radial-gradient(ellipse at 36% 36%, #8d56e3, #392282 60%, #191347);
+}
+.lore-actions,
+.lore-stage,
+.lore-view,
+.lore-copy,
+.alphabet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.lore-actions {
+  flex-wrap: wrap;
+  padding-bottom: 6px;
+}
+.lore-actions .pill {
+  --unit: clamp(42px, 5.9vh, 57px);
+  font-size: clamp(17px, 2.4vh, 24px);
+  gap: 6px;
+}
+.lore-stage {
+  flex: 1;
+  width: 100%;
+  min-height: 220px;
+  gap: 4vw;
+}
+.lore-view {
+  gap: 0;
+}
+.lore-model {
+  width: min(34vw, 44dvh);
+  aspect-ratio: 1;
+}
+.lore-model:before {
+  content: '';
+  position: absolute;
+  inset: 85% 13% 2%;
+  background: #21389644;
+  border-radius: 50%;
+  filter: blur(4px);
+}
+.lore-model button {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.lore-copy {
+  flex-direction: column;
+  color: white;
+  text-align: center;
+  text-shadow: 0 3px #22357750;
+}
+.lore-copy h2 {
+  font: clamp(48px, 8vh, 84px) / 1 var(--display);
+}
+.lore-copy p {
+  font: clamp(22px, 3.8vh, 36px) / 1 var(--display);
+}
+.lore-copy .pill {
+  text-shadow: none;
+}
+.clue {
+  font: 700 min(29dvh, 26vw) / 1 'Fredoka Variable';
+  padding: 0 0.25em 0.12em;
+  position: relative;
+  border-radius: 30px;
+  background: white;
+  box-shadow: 0 7px #c5e0ff;
+}
+.clue svg {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+.alphabet {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 14px;
+  padding: 14px 22px 22px;
+  background: #14296f50;
+  border-radius: 32px;
+}
+.current-letter {
+  border-radius: 17px;
+  box-shadow: 0 0 0 4px #ffe433;
+}
+.night .alphabet {
+  row-gap: 26px;
+  padding-top: 26px;
+}
+@media (max-width: 950px) {
+  .alphabet {
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, 48px);
+    width: 100%;
+    padding: 12px 4px 20px;
+  }
+  .lore-actions .pill {
+    font-size: 16px;
+    padding: 0 10px;
+  }
+  .lore-actions {
+    gap: 7px;
+  }
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  .lore-stage {
+    flex-direction: column;
+    min-height: auto;
+    gap: 6px;
+  }
+  .lore-model {
+    width: min(53vw, 26dvh);
+  }
+  .lore-copy {
+    gap: 6px;
+  }
+  .lore-copy h2 {
+    font-size: 36px;
+  }
+  .lore-copy p {
+    font-size: 22px;
+  }
+  .lore-actions .pill {
+    font-size: clamp(13px, 4vw, 16px);
+    padding: 0 8px;
+    gap: 3px;
+  }
+  .lore-actions svg {
+    width: 17px;
+  }
+  .alphabet {
+    grid-template-columns: repeat(auto-fit, 44px);
+    gap: 10px 7px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .lore {
+    padding: 5px;
+  }
+  .lore-stage {
+    min-height: 145px;
+  }
+  .lore-copy h2 {
+    font-size: 34px;
+  }
+  .lore-actions .pill {
+    --unit: 36px;
+  }
+}
+.friends {
+  background: radial-gradient(ellipse at 50% 45%, #fff5b0, #ffae38);
+}
+.friends .toy-grid {
+  max-height: 44dvh;
+  margin: auto;
+}
+.friends .toy-feedback {
+  font: 600 clamp(16px, 4vw, 25px) / 1.2 'Fredoka Variable';
+  padding: 6px 12px;
+}
+@media (max-width: 420px) {
+  .friends .levels button {
+    padding: 0 6px;
+    font-size: 14px;
+  }
+  .friends .levels {
+    gap: 0;
+  }
+}

@@ -133,7 +133,7 @@ export default function CheerCelebration({ streak, language }: CheerCelebrationP
 
   // Streak celebration milestones (5, 10, 15, 20...)
   useEffect(() => {
-    if (streak > 0 && (streak === 5 || streak === 10 || streak % 10 === 0)) {
+    if (streak > 0 && (streak === 5 || streak % 10 === 0)) {
       sounds.playKidsCheer();
       fireConfettiBurst('rainbow');
 
@@ -157,6 +157,8 @@ export default function CheerCelebration({ streak, language }: CheerCelebrationP
       milestoneTimerRef.current = setTimeout(() => {
         setMilestoneBanner(null);
       }, 2000);
+    } else {
+      setMilestoneBanner(null);
     }
 
     return () => {

@@ -6,6 +6,9 @@ export type AppTheme = 'sinterklaas' | 'christmas' | 'halloween' | 'autumn' | 'c
 
 export type GameMode =
   | 'menu'
+  | 'animal-pairs'
+  | 'shape-match'
+  | 'duck-pond'
   | 'alphabet-puzzle'
   | 'halloween-pop'
   | 'color-grading'
